@@ -3,42 +3,68 @@ import numpy as np
 from sklearn.cluster import DBSCAN
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder
-import xgboost as xgb
 import joblib
 
+# Safe import
+try:
+    import xgboost as xgb
+except ImportError:
+    print("❌ xgboost not installed. Install with 'pip install xgboost'")
+    exit(1)
+
 def train_model():
+    print("🚀 Starting Model Training...")
+
     # Step 1: Load Data
-    df = pd.read_csv('cybercrime_complaints_complex.csv')
-    
-    # Step 2: Discover Hotspot Zones using DBSCAN
+    try:
+        df = pd.read_csv('cybercrime_complaints_complex.csv')
+        print(f"✅ Loaded {len(df)} rows")
+    except FileNotFoundError:
+        print("❌ ERROR: 'cybercrime_complaints_complex.csv' not found.")
+        return {"status": "failed", "reason": "CSV file missing"}
+
+    df = df.dropna(subset=['withdrawal_lat', 'withdrawal_lon'])
+    df[['withdrawal_lat', 'withdrawal_lon']] = df[['withdrawal_lat', 'withdrawal_lon']].astype(float)
+
+    # Step 2: DBSCAN clustering
     coords = df[['withdrawal_lat', 'withdrawal_lon']].values
-    dbscan = DBSCAN(eps=0.01, min_samples=50, algorithm='ball_tree', metric='haversine')
+    dbscan = DBSCAN(eps=0.05, min_samples=10, algorithm='ball_tree', metric='haversine')
     clusters = dbscan.fit_predict(np.radians(coords))
     df['hotspot_zone_id'] = clusters
     df_clean = df[df['hotspot_zone_id'] != -1].copy()
-    
-    # Step 3: Feature Engineering
-    df_clean['timestamp'] = pd.to_datetime(df_clean['timestamp'], format='ISO8601')
-    df_clean['hour_of_day'] = df_clean['timestamp'].dt.hour
-    df_clean['day_of_week'] = df_clean['timestamp'].dt.dayofweek
+
+    if df_clean.empty:
+        print("⚠️ DBSCAN found no clusters. Using all data instead.")
+        df_clean = df.copy()
+        df_clean['hotspot_zone_id'] = 0
+
+    print(f"✅ Using {len(df_clean)} rows for training")
+    print(f"✅ Number of hotspot zones: {df_clean['hotspot_zone_id'].nunique()}")
+
+    # Feature Engineering
+    df_clean['timestamp'] = pd.to_datetime(df_clean['timestamp'], errors='coerce')
+    df_clean['hour_of_day'] = df_clean['timestamp'].dt.hour.fillna(0)
+    df_clean['day_of_week'] = df_clean['timestamp'].dt.dayofweek.fillna(0)
     df_clean = pd.get_dummies(df_clean, columns=['crime_type', 'city'], drop_first=True)
-    
-    # Step 4: Prepare Data for Training
-    features = [
-        'amount_stolen', 'complainant_lat', 'complainant_lon', 'hour_of_day', 'day_of_week'
-    ]
+
+    features = ['amount_stolen', 'complainant_lat', 'complainant_lon', 'hour_of_day', 'day_of_week']
     features.extend([col for col in df_clean.columns if 'crime_type_' in col or 'city_' in col])
     X = df_clean[features]
     y_raw = df_clean['hotspot_zone_id']
 
-    # Encode labels to be 0, 1, 2, ... for XGBoost
     le = LabelEncoder()
     y = le.fit_transform(y_raw)
 
-    # Split data
-    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+    if len(np.unique(y)) > 1:
+        X_train, X_test, y_train, y_test = train_test_split(
+            X, y, test_size=0.2, random_state=42, stratify=y
+        )
+    else:
+        X_train, X_test, y_train, y_test = train_test_split(
+            X, y, test_size=0.2, random_state=42
+        )
 
-    # Step 5: Train the XGBoost Model
+    # Train XGBoost model
     model = xgb.XGBClassifier(
         objective='multi:softprob',
         n_estimators=200,
@@ -48,12 +74,19 @@ def train_model():
     )
     model.fit(X_train, y_train)
 
-    # Step 6: Save the Model and Artifacts
+    # Save artifacts
     model.save_model('withdrawal_predictor_xgb.json')
     joblib.dump(model, 'withdrawal_predictor_xgb.joblib')
     joblib.dump(dbscan, 'hotspot_clusterer.joblib')
     joblib.dump(list(X.columns), 'model_feature_columns.joblib')
     joblib.dump(le, 'label_encoder.joblib')
-    
-    return {"status": "Model training complete", "accuracy": model.score(X_test, y_test)}
+
+    accuracy = model.score(X_test, y_test)
+    print(f"✅ Model training complete with accuracy: {accuracy:.2f}")
+
+    return {"status": "Model training complete", "accuracy": accuracy}
+
+if __name__ == "__main__":
+    result = train_model()
+    print(result)
 
