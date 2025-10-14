@@ -20,14 +20,18 @@ import {
   Zap
 } from 'lucide-react';
 
-// Dynamically import the map to avoid SSR issues
-const FraudMap = dynamic(() => import('@/components/FraudMap'), { 
+// Dynamically import the enhanced India Legal Map to avoid SSR issues
+const IndiaLegalMap = dynamic(() => import('@/components/IndiaLegalMap'), { 
   ssr: false,
   loading: () => (
-    <div className="w-full h-96 flex items-center justify-center bg-slate-800 rounded-lg">
+    <div className="w-full h-96 flex items-center justify-center bg-slate-800 rounded-lg border border-cyan-500/30">
       <div className="text-center">
-        <Activity className="w-8 h-8 text-cyan-400 animate-pulse mx-auto mb-2" />
-        <p className="text-gray-400">Loading Map...</p>
+        <div className="relative">
+          <Activity className="w-8 h-8 text-cyan-400 animate-pulse mx-auto mb-2" />
+          <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-400 rounded-full animate-ping"></div>
+        </div>
+        <p className="text-gray-300 font-medium">Loading India Legal Map...</p>
+        <p className="text-gray-500 text-sm mt-1">Complete territorial coverage</p>
       </div>
     </div>
   )
@@ -87,30 +91,39 @@ export default function DashboardPage() {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5 }}
       >
-        {/* Page Header */}
+        {/* Enhanced Page Header */}
         <motion.div 
-          className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+          className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-gradient-to-r from-slate-800/50 to-slate-700/30 p-6 rounded-xl border border-cyan-500/20"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.1 }}
         >
-          <div className="min-w-0">
-            <motion.h1 
-              className="text-2xl sm:text-3xl font-bold text-cyan-400"
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-            >
-              Dashboard
-            </motion.h1>
-            <motion.p 
-              className="text-gray-400 mt-1 text-sm sm:text-base"
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-            >
-              Legal jurisdiction services overview
-            </motion.p>
+          <div className="min-w-0 flex items-center space-x-4">
+            <div className="relative">
+              <div className="w-12 h-12 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-xl flex items-center justify-center">
+                <span className="text-2xl">🇮🇳</span>
+              </div>
+              <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-400 rounded-full animate-pulse border-2 border-slate-800"></div>
+            </div>
+            <div>
+              <motion.h1 
+                className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+              >
+                Legal India Dashboard
+              </motion.h1>
+              <motion.p 
+                className="text-gray-400 mt-1 text-sm sm:text-base flex items-center space-x-2"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+              >
+                <Shield className="w-4 h-4 text-green-400" />
+                <span>Complete territorial jurisdiction • Real-time legal services</span>
+              </motion.p>
+            </div>
           </div>
           
           {/* Enhanced Controls */}
@@ -161,85 +174,128 @@ export default function DashboardPage() {
           </div>
         </motion.div>
 
-        {/* Enhanced Real-time Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Enhanced Real-time Stats with better visual hierarchy */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <motion.div 
-            className="bg-gray-800/50 p-6 rounded-lg border border-gray-700/50"
-            whileHover={{ scale: 1.02 }}
+            className="bg-gradient-to-br from-cyan-500/10 to-cyan-600/5 p-6 rounded-xl border border-cyan-500/30 backdrop-blur-sm"
+            whileHover={{ scale: 1.02, y: -2 }}
+            transition={{ duration: 0.2 }}
           >
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="text-lg font-semibold text-cyan-400">Legal Cases</h3>
-              <TrendingUp className="w-5 h-5 text-cyan-400" />
+            <div className="flex items-center justify-between mb-3">
+              <div className="p-2 bg-cyan-500/20 rounded-lg">
+                <TrendingUp className="w-5 h-5 text-cyan-400" />
+              </div>
+              <div className="text-xs bg-cyan-500/20 text-cyan-400 px-2 py-1 rounded-full">+12%</div>
             </div>
-            <p className="text-3xl font-bold text-white">{realTimeStats.totalIncidents.toLocaleString()}</p>
-            <p className="text-sm text-gray-400 mt-1">Cases handled this month</p>
+            <h3 className="text-sm font-medium text-cyan-400 mb-1">Legal Cases</h3>
+            <p className="text-2xl font-bold text-white mb-1">{realTimeStats.totalIncidents.toLocaleString()}</p>
+            <p className="text-xs text-gray-400">Cases handled this month</p>
           </motion.div>
           
           <motion.div 
-            className="bg-gray-800/50 p-6 rounded-lg border border-gray-700/50"
-            whileHover={{ scale: 1.02 }}
+            className="bg-gradient-to-br from-amber-500/10 to-amber-600/5 p-6 rounded-xl border border-amber-500/30 backdrop-blur-sm"
+            whileHover={{ scale: 1.02, y: -2 }}
+            transition={{ duration: 0.2 }}
           >
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="text-lg font-semibold text-yellow-400">Service Centers</h3>
-              <MapPin className="w-5 h-5 text-yellow-400" />
+            <div className="flex items-center justify-between mb-3">
+              <div className="p-2 bg-amber-500/20 rounded-lg">
+                <MapPin className="w-5 h-5 text-amber-400" />
+              </div>
+              <div className="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded-full">Online</div>
             </div>
-            <p className="text-3xl font-bold text-white">{realTimeStats.activeHotspots}</p>
-            <p className="text-sm text-gray-400 mt-1">Active legal service centers</p>
+            <h3 className="text-sm font-medium text-amber-400 mb-1">Service Centers</h3>
+            <p className="text-2xl font-bold text-white mb-1">{realTimeStats.activeHotspots}</p>
+            <p className="text-xs text-gray-400">Active legal service centers</p>
           </motion.div>
           
           <motion.div 
-            className="bg-gray-800/50 p-6 rounded-lg border border-gray-700/50"
-            whileHover={{ scale: 1.02 }}
+            className="bg-gradient-to-br from-green-500/10 to-green-600/5 p-6 rounded-xl border border-green-500/30 backdrop-blur-sm"
+            whileHover={{ scale: 1.02, y: -2 }}
+            transition={{ duration: 0.2 }}
           >
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="text-lg font-semibold text-green-400">High Demand Areas</h3>
-              <AlertTriangle className="w-5 h-5 text-green-400" />
+            <div className="flex items-center justify-between mb-3">
+              <div className="p-2 bg-green-500/20 rounded-lg">
+                <AlertTriangle className="w-5 h-5 text-green-400" />
+              </div>
+              <div className="text-xs bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded-full">High</div>
             </div>
-            <p className="text-3xl font-bold text-white">{realTimeStats.highRiskAreas}</p>
-            <p className="text-sm text-gray-400 mt-1">Updated {realTimeStats.lastUpdate.toLocaleTimeString()}</p>
+            <h3 className="text-sm font-medium text-green-400 mb-1">High Demand Areas</h3>
+            <p className="text-2xl font-bold text-white mb-1">{realTimeStats.highRiskAreas}</p>
+            <p className="text-xs text-gray-400">Priority regions</p>
+          </motion.div>
+          
+          <motion.div 
+            className="bg-gradient-to-br from-purple-500/10 to-purple-600/5 p-6 rounded-xl border border-purple-500/30 backdrop-blur-sm"
+            whileHover={{ scale: 1.02, y: -2 }}
+            transition={{ duration: 0.2 }}
+          >
+            <div className="flex items-center justify-between mb-3">
+              <div className="p-2 bg-purple-500/20 rounded-lg">
+                <Zap className="w-5 h-5 text-purple-400" />
+              </div>
+              <div className="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded-full animate-pulse">Live</div>
+            </div>
+            <h3 className="text-sm font-medium text-purple-400 mb-1">System Status</h3>
+            <p className="text-2xl font-bold text-white mb-1">100%</p>
+            <p className="text-xs text-gray-400">Updated {realTimeStats.lastUpdate.toLocaleTimeString()}</p>
           </motion.div>
         </div>
 
-        {/* Map Section with Quick Actions */}
+        {/* Enhanced Map Section with improved design */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Main Map */}
+          {/* Main India Legal Map */}
           <motion.div 
-            className="lg:col-span-2 bg-gray-800/50 p-6 rounded-lg border border-gray-700/50 relative"
+            className="lg:col-span-2 bg-gradient-to-br from-slate-800/60 to-slate-900/40 p-6 rounded-xl border border-cyan-500/30 backdrop-blur-sm relative overflow-hidden"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.4 }}
           >
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold text-cyan-400">Legal Jurisdiction Map</h3>
+            {/* Decorative background elements */}
+            <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-cyan-500/10 to-transparent rounded-full -translate-y-16 translate-x-16"></div>
+            <div className="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-blue-500/10 to-transparent rounded-full translate-y-12 -translate-x-12"></div>
+            
+            <div className="flex items-center justify-between mb-4 relative z-10">
               <div className="flex items-center space-x-3">
-                <div className="flex items-center space-x-2">
+                <div className="p-2 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 rounded-lg">
+                  <MapPin className="w-5 h-5 text-cyan-400" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-cyan-400">India Legal Jurisdiction Map</h3>
+                  <p className="text-xs text-gray-400">Complete territorial coverage including POK & disputed areas</p>
+                </div>
+              </div>
+              <div className="flex items-center space-x-3">
+                <div className="flex items-center space-x-2 bg-green-500/10 px-3 py-1.5 rounded-full border border-green-500/30">
                   <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-                  <span className="text-sm text-gray-400">Live Data</span>
+                  <span className="text-xs text-green-400 font-medium">Live Data</span>
                 </div>
                 <Link 
                   href="/legal-jurisdiction-map"
-                  className="px-3 py-1 bg-cyan-600 hover:bg-cyan-700 text-white text-xs rounded-full transition-colors"
+                  className="px-4 py-2 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 text-white text-xs rounded-lg transition-all duration-200 transform hover:scale-105 shadow-lg shadow-cyan-500/25"
                 >
                   Full Map →
                 </Link>
               </div>
             </div>
-            <div className="map-container relative overflow-hidden rounded-lg" style={{ height: '400px' }}>
-              <FraudMap 
-                showHeatmap={true}
-                showMarkers={true}
-                showHotspots={true}
-                showPythonHotspots={true}
-                showScatteredHotspots={true}
-                showBanks={false}
-                showPoliceStations={false}
-                showATMs={false}
-                showLayerControls={true}
-                layerControlDefaultCollapsed={true}
-                enableLocationControl={false}
-                showTileProviderControl={false}
-                enableTileFallback={true}
+            <div className="map-container relative overflow-hidden rounded-xl border border-cyan-500/20 shadow-2xl shadow-cyan-500/10" style={{ height: '450px' }}>
+              <IndiaLegalMap 
+                className="w-full h-full"
+                initialCenter={[20.5937, 78.9629]}
+                initialZoom={5}
               />
+            </div>
+            
+            {/* Map overlay info */}
+            <div className="absolute bottom-8 left-8 bg-slate-900/90 backdrop-blur-md border border-cyan-500/30 rounded-lg p-3 shadow-xl">
+              <div className="flex items-center space-x-2 mb-2">
+                <span className="text-2xl">🇮🇳</span>
+                <span className="text-sm font-semibold text-cyan-400">Bharat Legal Map</span>
+              </div>
+              <div className="text-xs text-gray-400 space-y-1">
+                <div>• Complete India including J&K, Ladakh</div>
+                <div>• Arunachal Pradesh fully mapped</div>
+                <div>• Legal boundaries as per GoI</div>
+              </div>
             </div>
           </motion.div>
 
@@ -250,85 +306,166 @@ export default function DashboardPage() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.5 }}
           >
-            {/* Legal Map Preview */}
-            <div className="bg-gray-800/50 p-4 rounded-lg border border-gray-700/50 relative z-20">
-              <h4 className="text-md font-semibold text-cyan-400 mb-3">Legal Jurisdiction</h4>
+            {/* Enhanced Legal Map Preview */}
+            <div className="bg-gradient-to-br from-slate-800/60 to-slate-900/40 p-5 rounded-xl border border-cyan-500/30 backdrop-blur-sm relative z-20">
+              <div className="flex items-center space-x-2 mb-4">
+                <div className="p-1.5 bg-cyan-500/20 rounded-lg">
+                  <Shield className="w-4 h-4 text-cyan-400" />
+                </div>
+                <h4 className="text-md font-semibold text-cyan-400">Legal Jurisdiction Status</h4>
+              </div>
               <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-300">Complete India Coverage</span>
-                  <span className="text-xs text-green-400">✓ Active</span>
+                <div className="flex items-center justify-between p-2 bg-slate-700/30 rounded-lg">
+                  <div className="flex items-center space-x-2">
+                    <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                    <span className="text-sm text-gray-300">Complete India Coverage</span>
+                  </div>
+                  <span className="text-xs text-green-400 bg-green-500/20 px-2 py-1 rounded-full">✓ Active</span>
                 </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-300">POK & Disputed Areas</span>
-                  <span className="text-xs text-green-400">✓ Included</span>
+                <div className="flex items-center justify-between p-2 bg-slate-700/30 rounded-lg">
+                  <div className="flex items-center space-x-2">
+                    <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                    <span className="text-sm text-gray-300">POK & Disputed Areas</span>
+                  </div>
+                  <span className="text-xs text-green-400 bg-green-500/20 px-2 py-1 rounded-full">✓ Included</span>
                 </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-300">Legal Boundaries</span>
-                  <span className="text-xs text-green-400">✓ Official</span>
+                <div className="flex items-center justify-between p-2 bg-slate-700/30 rounded-lg">
+                  <div className="flex items-center space-x-2">
+                    <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                    <span className="text-sm text-gray-300">Legal Boundaries</span>
+                  </div>
+                  <span className="text-xs text-green-400 bg-green-500/20 px-2 py-1 rounded-full">✓ Official GoI</span>
                 </div>
                 <Link 
                   href="/legal-jurisdiction-map"
-                  className="w-full mt-3 px-4 py-2 bg-cyan-600 hover:bg-cyan-700 text-white text-sm rounded-lg transition-colors text-center block"
+                  className="w-full mt-4 px-4 py-3 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 text-white text-sm rounded-lg transition-all duration-200 text-center block transform hover:scale-105 shadow-lg shadow-cyan-500/25"
                 >
-                  View Full Legal Map
+                  <div className="flex items-center justify-center space-x-2">
+                    <MapPin className="w-4 h-4" />
+                    <span>View Full Legal Map</span>
+                  </div>
                 </Link>
               </div>
             </div>
 
-            {/* Quick Actions */}
-            <div className="bg-gray-800/50 p-4 rounded-lg border border-gray-700/50 relative z-20">
-              <h4 className="text-md font-semibold text-cyan-400 mb-3">Quick Actions</h4>
-              <div className="space-y-2">
+            {/* Enhanced Quick Actions */}
+            <div className="bg-gradient-to-br from-slate-800/60 to-slate-900/40 p-5 rounded-xl border border-cyan-500/30 backdrop-blur-sm relative z-20">
+              <div className="flex items-center space-x-2 mb-4">
+                <div className="p-1.5 bg-purple-500/20 rounded-lg">
+                  <Zap className="w-4 h-4 text-purple-400" />
+                </div>
+                <h4 className="text-md font-semibold text-purple-400">Quick Actions</h4>
+              </div>
+              <div className="space-y-3">
                 <Link 
                   href="/hotspots"
-                  className="w-full px-3 py-2 bg-slate-700 hover:bg-slate-600 text-white text-sm rounded-lg transition-colors text-center block"
+                  className="w-full px-4 py-3 bg-gradient-to-r from-orange-600/20 to-red-600/20 hover:from-orange-600/30 hover:to-red-600/30 border border-orange-500/30 text-white text-sm rounded-lg transition-all duration-200 text-center block transform hover:scale-105"
                 >
-                  View All Hotspots
+                  <div className="flex items-center justify-center space-x-2">
+                    <AlertTriangle className="w-4 h-4 text-orange-400" />
+                    <span>View All Hotspots</span>
+                  </div>
                 </Link>
                 <Link 
                   href="/alerts"
-                  className="w-full px-3 py-2 bg-slate-700 hover:bg-slate-600 text-white text-sm rounded-lg transition-colors text-center block"
+                  className="w-full px-4 py-3 bg-gradient-to-r from-yellow-600/20 to-amber-600/20 hover:from-yellow-600/30 hover:to-amber-600/30 border border-yellow-500/30 text-white text-sm rounded-lg transition-all duration-200 text-center block transform hover:scale-105"
                 >
-                  Active Alerts
+                  <div className="flex items-center justify-center space-x-2">
+                    <Activity className="w-4 h-4 text-yellow-400" />
+                    <span>Active Alerts</span>
+                  </div>
                 </Link>
                 <Link 
                   href="/reports"
-                  className="w-full px-3 py-2 bg-slate-700 hover:bg-slate-600 text-white text-sm rounded-lg transition-colors text-center block"
+                  className="w-full px-4 py-3 bg-gradient-to-r from-green-600/20 to-emerald-600/20 hover:from-green-600/30 hover:to-emerald-600/30 border border-green-500/30 text-white text-sm rounded-lg transition-all duration-200 text-center block transform hover:scale-105"
                 >
-                  Generate Report
+                  <div className="flex items-center justify-center space-x-2">
+                    <TrendingUp className="w-4 h-4 text-green-400" />
+                    <span>Generate Report</span>
+                  </div>
                 </Link>
               </div>
             </div>
           </motion.div>
         </div>
 
-        {/* Recent Activity */}
-        <div className="bg-gray-800/50 p-6 rounded-lg border border-gray-700/50">
-          <h3 className="text-lg font-semibold text-cyan-400 mb-4">Recent Activity</h3>
-          <div className="space-y-3">
-            <div className="flex items-center justify-between p-3 bg-gray-700/30 rounded-lg">
-              <div>
-                <p className="text-white font-medium">New legal aid center opened</p>
-                <p className="text-sm text-gray-400">Mumbai, Maharashtra - 2 minutes ago</p>
-              </div>
-              <span className="px-2 py-1 bg-green-500/20 text-green-400 text-xs rounded-full">NEW</span>
+        {/* Enhanced Recent Activity */}
+        <div className="bg-gradient-to-br from-slate-800/60 to-slate-900/40 p-6 rounded-xl border border-cyan-500/30 backdrop-blur-sm relative overflow-hidden">
+          {/* Decorative elements */}
+          <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-bl from-cyan-500/5 to-transparent rounded-full -translate-y-10 translate-x-10"></div>
+          
+          <div className="flex items-center space-x-3 mb-6">
+            <div className="p-2 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 rounded-lg">
+              <Activity className="w-5 h-5 text-cyan-400" />
             </div>
+            <h3 className="text-lg font-semibold text-cyan-400">Recent Activity</h3>
+            <div className="flex-1"></div>
+            <div className="text-xs text-gray-400 bg-slate-700/50 px-2 py-1 rounded-full">Live Updates</div>
+          </div>
+          
+          <div className="space-y-4">
+            <motion.div 
+              className="flex items-center justify-between p-4 bg-gradient-to-r from-green-500/10 to-emerald-500/5 rounded-xl border border-green-500/20"
+              whileHover={{ scale: 1.02 }}
+              transition={{ duration: 0.2 }}
+            >
+              <div className="flex items-center space-x-3">
+                <div className="w-10 h-10 bg-green-500/20 rounded-full flex items-center justify-center">
+                  <MapPin className="w-5 h-5 text-green-400" />
+                </div>
+                <div>
+                  <p className="text-white font-medium">New legal aid center opened</p>
+                  <p className="text-sm text-gray-400 flex items-center space-x-1">
+                    <span>📍 Mumbai, Maharashtra</span>
+                    <span>•</span>
+                    <span>2 minutes ago</span>
+                  </p>
+                </div>
+              </div>
+              <span className="px-3 py-1.5 bg-green-500/20 text-green-400 text-xs rounded-full font-medium animate-pulse">NEW</span>
+            </motion.div>
             
-            <div className="flex items-center justify-between p-3 bg-gray-700/30 rounded-lg">
-              <div>
-                <p className="text-white font-medium">High demand for legal services</p>
-                <p className="text-sm text-gray-400">Delhi, NCR - 5 minutes ago</p>
+            <motion.div 
+              className="flex items-center justify-between p-4 bg-gradient-to-r from-yellow-500/10 to-amber-500/5 rounded-xl border border-yellow-500/20"
+              whileHover={{ scale: 1.02 }}
+              transition={{ duration: 0.2 }}
+            >
+              <div className="flex items-center space-x-3">
+                <div className="w-10 h-10 bg-yellow-500/20 rounded-full flex items-center justify-center">
+                  <TrendingUp className="w-5 h-5 text-yellow-400" />
+                </div>
+                <div>
+                  <p className="text-white font-medium">High demand for legal services</p>
+                  <p className="text-sm text-gray-400 flex items-center space-x-1">
+                    <span>📍 Delhi, NCR</span>
+                    <span>•</span>
+                    <span>5 minutes ago</span>
+                  </p>
+                </div>
               </div>
-              <span className="px-2 py-1 bg-yellow-500/20 text-yellow-400 text-xs rounded-full">DEMAND</span>
-            </div>
+              <span className="px-3 py-1.5 bg-yellow-500/20 text-yellow-400 text-xs rounded-full font-medium">HIGH DEMAND</span>
+            </motion.div>
             
-            <div className="flex items-center justify-between p-3 bg-gray-700/30 rounded-lg">
-              <div>
-                <p className="text-white font-medium">New court jurisdiction mapped</p>
-                <p className="text-sm text-gray-400">Bangalore, Karnataka - 8 minutes ago</p>
+            <motion.div 
+              className="flex items-center justify-between p-4 bg-gradient-to-r from-blue-500/10 to-cyan-500/5 rounded-xl border border-blue-500/20"
+              whileHover={{ scale: 1.02 }}
+              transition={{ duration: 0.2 }}
+            >
+              <div className="flex items-center space-x-3">
+                <div className="w-10 h-10 bg-blue-500/20 rounded-full flex items-center justify-center">
+                  <Shield className="w-5 h-5 text-blue-400" />
+                </div>
+                <div>
+                  <p className="text-white font-medium">New court jurisdiction mapped</p>
+                  <p className="text-sm text-gray-400 flex items-center space-x-1">
+                    <span>📍 Bangalore, Karnataka</span>
+                    <span>•</span>
+                    <span>8 minutes ago</span>
+                  </p>
+                </div>
               </div>
-              <span className="px-2 py-1 bg-blue-500/20 text-blue-400 text-xs rounded-full">UPDATE</span>
-            </div>
+              <span className="px-3 py-1.5 bg-blue-500/20 text-blue-400 text-xs rounded-full font-medium">JURISDICTION UPDATE</span>
+            </motion.div>
           </div>
         </div>
       </motion.div>
