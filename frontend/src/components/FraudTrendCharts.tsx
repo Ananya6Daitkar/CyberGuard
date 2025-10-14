@@ -176,6 +176,7 @@ const FraudTrendChart: React.FC = () => {
       </motion.h3>
       <motion.div 
         className="h-80"
+        data-testid="incidents-chart"
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.4, duration: 0.5 }}
@@ -317,7 +318,7 @@ const FraudTypeChart: React.FC = () => {
   return (
     <div className="card-cyber">
       <h3 className="text-lg font-semibold text-white mb-4">Fraud Types Distribution</h3>
-      <div className="h-80">
+      <div className="h-80" data-testid="types-chart">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={typeData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
@@ -428,7 +429,7 @@ const GeographicDistributionChart: React.FC = () => {
   return (
     <div className="card-cyber">
       <h3 className="text-lg font-semibold text-white mb-4">Geographic Distribution</h3>
-      <div className="h-80">
+      <div className="h-80" data-testid="geographic-chart">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie

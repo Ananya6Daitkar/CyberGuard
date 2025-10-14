@@ -66,7 +66,13 @@ const AlertCard: React.FC<AlertCardProps> = ({ alert, onView, onAcknowledge, onR
   };
 
   return (
-    <div className={`border rounded-lg p-4 transition-all duration-300 hover:scale-105 ${getSeverityColor(alert.severity)}`}>
+    <div 
+      className={`border rounded-lg p-4 transition-all duration-300 hover:scale-105 ${getSeverityColor(alert.severity)}`}
+      onClick={() => onView(alert)}
+      role="button"
+      tabIndex={0}
+      data-testid="alert-item"
+    >
       <div className="flex items-start justify-between mb-3">
         <div className="flex items-center space-x-2">
           <AlertTriangle className="w-5 h-5" />
@@ -250,7 +256,7 @@ export const RecentAlertsPreview: React.FC = () => {
   const canGoNext = currentIndex < alerts.length - alertsPerPage;
 
   return (
-    <div className="card-cyber">
+    <div className="card-cyber" data-testid="recent-alerts">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-lg font-semibold text-white">Recent Alerts</h3>
         <div className="flex items-center space-x-2">
@@ -324,7 +330,7 @@ export const RecentAlertsPreview: React.FC = () => {
 
       {/* Alert Detail Modal */}
       {selectedAlert && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" data-testid="alert-detail">
           <div className="bg-gray-800 border border-cyan-500/30 rounded-lg p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-xl font-semibold text-white">Alert Details</h3>
