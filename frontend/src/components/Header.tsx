@@ -70,6 +70,7 @@ export default function Header({ onMenuToggle, onNotificationClick }: HeaderProp
           <button
             onClick={onMenuToggle}
             className="lg:hidden p-2 rounded-lg hover:bg-gray-700/50 transition-colors flex-shrink-0"
+            data-testid="mobile-menu-button"
           >
             <Menu className="w-5 h-5 text-gray-400" />
           </button>

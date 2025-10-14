@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { MapContainer, TileLayer } from 'react-leaflet';
+import 'leaflet/dist/leaflet.css';
 import dynamic from 'next/dynamic';
 import { LegalBoundary, LegalMapConfig, JurisdictionType, JurisdictionStatistics, LayerStyle } from '@/types/legal';
 import { Hotspot } from '@/types';

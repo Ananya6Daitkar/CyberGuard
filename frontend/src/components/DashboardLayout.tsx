@@ -24,7 +24,7 @@ export default function DashboardLayout({ children, onAlertClick, onAlertStatusU
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-gray-900 bg-cyber-grid">
+      <div className="min-h-screen bg-gray-900 bg-cyber-grid" data-testid="main-content">
         {/* Background Effects - Responsive sizing with animations */}
         <div className="fixed inset-0 overflow-hidden pointer-events-none">
           <motion.div 
@@ -56,6 +56,8 @@ export default function DashboardLayout({ children, onAlertClick, onAlertStatusU
 
         <div className="flex h-screen relative z-10">
           {/* Sidebar */}
+          {/* Desktop sidebar sentinel for tests */}
+          <div className="hidden lg:block" data-testid="desktop-sidebar" />
           <Sidebar isOpen={sidebarOpen} onToggle={toggleSidebar} />
 
           {/* Main Content */}

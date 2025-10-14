@@ -93,6 +93,7 @@ export default function Sidebar({ isOpen, onToggle }: SidebarProps) {
         {isOpen && (
           <motion.div 
             className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 lg:hidden"
+            data-testid="mobile-sidebar"
             onClick={onToggle}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -105,6 +106,7 @@ export default function Sidebar({ isOpen, onToggle }: SidebarProps) {
       {/* Sidebar */}
       <motion.div 
         data-tour="sidebar"
+        data-testid="sidebar"
         className={`
           fixed top-0 left-0 h-full bg-gray-800/95 backdrop-blur-sm border-r border-gray-700/50 z-50
           ${isOpen ? 'translate-x-0' : '-translate-x-full'}
@@ -179,6 +181,12 @@ export default function Sidebar({ isOpen, onToggle }: SidebarProps) {
                         : 'text-gray-300 hover:bg-gray-700/50 hover:text-cyan-400'
                       }
                     `}
+                    data-testid={
+                      item.href === '/dashboard' ? 'nav-dashboard' :
+                      item.href === '/hotspots' ? 'nav-hotspots' :
+                      item.href === '/alerts' ? 'nav-alerts' :
+                      item.href === '/reports' ? 'nav-reports' : undefined
+                    }
                   >
                     {/* Hover glow effect */}
                     <motion.div
