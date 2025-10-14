@@ -1,0 +1,4 @@
+# This file ensures the data directory is tracked by git
+# CSV data files will be placed in this directory:
+# - cybercrime_complaints.csv
+# - cybercrime_complaints_complex.csv

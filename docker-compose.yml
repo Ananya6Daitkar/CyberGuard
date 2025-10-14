@@ -1,0 +1,113 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: gamifyx-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-gamifyx}
+      POSTGRES_USER: ${POSTGRES_USER:-gamifyx_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gamifyx_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - gamifyx-network
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: gamifyx-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - gamifyx-network
+
+  # Backend API (Development)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    container_name: gamifyx-backend
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-gamifyx_user}:${POSTGRES_PASSWORD:-gamifyx_password}@postgres:5432/${POSTGRES_DB:-gamifyx}
+      - REDIS_URL=redis://redis:6379
+      - JWT_SECRET=${JWT_SECRET:-dev-jwt-secret-key}
+      - FRONTEND_URL=${FRONTEND_URL:-http://localhost:3000}
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - gamifyx-network
+
+  # Python ML Backend (Development)
+  python-backend:
+    build:
+      context: ./python-backend
+      dockerfile: Dockerfile.dev
+    container_name: gamifyx-python-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=development
+      - FLASK_DEBUG=1
+      - CORS_ORIGINS=${FRONTEND_URL:-http://localhost:3000},${BACKEND_URL:-http://localhost:3001}
+      - DATA_PATH=/app/data
+      - MODELS_PATH=/app/models
+      - FRONTEND_URL=${FRONTEND_URL:-http://localhost:3000}
+      - BACKEND_URL=${BACKEND_URL:-http://localhost:3001}
+      - EMAIL_HOST=${EMAIL_HOST:-smtp.gmail.com}
+      - EMAIL_PORT=${EMAIL_PORT:-587}
+      - EMAIL_USER=${EMAIL_USER}
+      - EMAIL_PASSWORD=${EMAIL_PASSWORD}
+      - EMAIL_USE_TLS=${EMAIL_USE_TLS:-true}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - STREAMING_INTERVAL=${STREAMING_INTERVAL:-30}
+      - API_RATE_LIMIT=${API_RATE_LIMIT:-100}
+      - API_TIMEOUT=${API_TIMEOUT:-30}
+      - SECRET_KEY=${SECRET_KEY:-dev-secret-key}
+    volumes:
+      - ./python-backend:/app
+      - ./data:/app/data:ro
+      - ./python-backend/models:/app/models
+    networks:
+      - gamifyx-network
+
+  # Frontend (Development)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: gamifyx-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=${BACKEND_URL:-http://localhost:3001}
+      - NEXT_PUBLIC_SOCKET_URL=${BACKEND_URL:-http://localhost:3001}
+      - NEXT_PUBLIC_PYTHON_API_URL=${PYTHON_API_URL:-http://localhost:5000}
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+      - python-backend
+    networks:
+      - gamifyx-network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  gamifyx-network:
+    driver: bridge

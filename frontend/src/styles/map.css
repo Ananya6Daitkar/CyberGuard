@@ -1,0 +1,670 @@
+/* Cybersecurity-themed Leaflet map styles */
+
+.leaflet-container-cyber {
+  background: #0f172a !important; /* slate-900 */
+  font-family: 'Inter', sans-serif;
+  border-radius: 0.5rem !important;
+  overflow: hidden !important;
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+}
+
+/* Fix for map container sizing issues */
+.leaflet-container {
+  background: #0f172a !important;
+  border-radius: 0.5rem !important;
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+  z-index: 1 !important;
+  min-height: 400px !important;
+}
+
+/* Critical fix for map display issues */
+.map-container-wrapper {
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+  display: block !important;
+  overflow: hidden !important;
+}
+
+.map-container-wrapper .leaflet-container {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+
+/* Ensure proper map bounds and prevent overflow */
+.leaflet-map-pane {
+  background: #0f172a !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.leaflet-tile-pane {
+  filter: brightness(0.9) contrast(1.1) !important;
+  background: #0f172a !important;
+}
+
+/* Fix tile loading issues */
+.leaflet-tile {
+  border: none !important;
+  background: #0f172a !important;
+  transition: opacity 0.3s ease !important;
+}
+
+.leaflet-tile-loaded {
+  opacity: 1 !important;
+}
+
+/* Prevent map container from collapsing */
+.leaflet-container .leaflet-control-container {
+  position: relative !important;
+}
+
+/* Zoom controls styling */
+.leaflet-control-zoom {
+  border: none !important;
+}
+
+.leaflet-control-zoom a {
+  background-color: #1e293b !important; /* slate-800 */
+  border: 1px solid #06b6d4 !important; /* cyan-500 */
+  color: #06b6d4 !important;
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.3) !important;
+  transition: all 0.3s ease !important;
+  font-weight: bold !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #334155 !important; /* slate-700 */
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.5) !important;
+  transform: scale(1.05);
+}
+
+.leaflet-control-zoom a:first-child {
+  border-top-left-radius: 6px !important;
+  border-top-right-radius: 6px !important;
+}
+
+.leaflet-control-zoom a:last-child {
+  border-bottom-left-radius: 6px !important;
+  border-bottom-right-radius: 6px !important;
+}
+
+/* Attribution control styling */
+.leaflet-control-attribution {
+  background-color: rgba(30, 41, 59, 0.9) !important; /* slate-800 with opacity */
+  border: 1px solid rgba(6, 182, 212, 0.3) !important;
+  border-radius: 6px !important;
+  color: #94a3b8 !important; /* slate-400 */
+  font-size: 10px !important;
+  backdrop-filter: blur(4px);
+}
+
+.leaflet-control-attribution a {
+  color: #06b6d4 !important; /* cyan-500 */
+  text-decoration: none !important;
+}
+
+.leaflet-control-attribution a:hover {
+  color: #0891b2 !important; /* cyan-600 */
+  text-decoration: underline !important;
+}
+
+/* Popup styling for cybersecurity theme */
+.leaflet-popup-content-wrapper {
+  background-color: #1e293b !important; /* slate-800 */
+  border: 1px solid #06b6d4 !important; /* cyan-500 */
+  border-radius: 8px !important;
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.4) !important;
+  color: #f1f5f9 !important; /* slate-100 */
+}
+
+.leaflet-popup-content {
+  margin: 12px 16px !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+}
+
+.leaflet-popup-tip {
+  background-color: #1e293b !important; /* slate-800 */
+  border: 1px solid #06b6d4 !important; /* cyan-500 */
+}
+
+.leaflet-popup-close-button {
+  color: #06b6d4 !important; /* cyan-500 */
+  font-size: 18px !important;
+  font-weight: bold !important;
+  padding: 4px 8px !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: #0891b2 !important; /* cyan-600 */
+  background-color: rgba(6, 182, 212, 0.1) !important;
+}
+
+/* Tooltip styling */
+.leaflet-tooltip {
+  background-color: rgba(30, 41, 59, 0.95) !important; /* slate-800 */
+  border: 1px solid #06b6d4 !important; /* cyan-500 */
+  border-radius: 6px !important;
+  color: #f1f5f9 !important; /* slate-100 */
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.3) !important;
+  backdrop-filter: blur(4px);
+}
+
+.leaflet-tooltip-top:before {
+  border-top-color: #06b6d4 !important; /* cyan-500 */
+}
+
+.leaflet-tooltip-bottom:before {
+  border-bottom-color: #06b6d4 !important; /* cyan-500 */
+}
+
+.leaflet-tooltip-left:before {
+  border-left-color: #06b6d4 !important; /* cyan-500 */
+}
+
+.leaflet-tooltip-right:before {
+  border-right-color: #06b6d4 !important; /* cyan-500 */
+}
+
+/* Custom marker styles */
+.fraud-marker {
+  border-radius: 50%;
+  border: 2px solid #06b6d4; /* cyan-500 */
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.6);
+  animation: pulse-cyber 2s infinite;
+}
+
+.fraud-marker.critical {
+  background-color: #ef4444; /* red-500 */
+  border-color: #dc2626; /* red-600 */
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.6);
+}
+
+.fraud-marker.high {
+  background-color: #f59e0b; /* amber-500 */
+  border-color: #d97706; /* amber-600 */
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.6);
+}
+
+.fraud-marker.medium {
+  background-color: #eab308; /* yellow-500 */
+  border-color: #ca8a04; /* yellow-600 */
+  box-shadow: 0 0 15px rgba(234, 179, 8, 0.6);
+}
+
+.fraud-marker.low {
+  background-color: #22c55e; /* green-500 */
+  border-color: #16a34a; /* green-600 */
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.6);
+}
+
+/* Pulsing animation for markers */
+@keyframes pulse-cyber {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Cluster marker styling */
+.marker-cluster-small {
+  background-color: rgba(6, 182, 212, 0.8) !important; /* cyan-500 */
+  border: 2px solid #0891b2 !important; /* cyan-600 */
+  border-radius: 50% !important;
+  color: #f1f5f9 !important; /* slate-100 */
+  font-weight: bold !important;
+  text-align: center !important;
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.5) !important;
+}
+
+.marker-cluster-small div {
+  background-color: rgba(8, 145, 178, 0.9) !important; /* cyan-600 */
+  border-radius: 50% !important;
+  color: #f1f5f9 !important; /* slate-100 */
+  font-size: 12px !important;
+  font-weight: bold !important;
+  line-height: 40px !important;
+  width: 40px !important;
+  height: 40px !important;
+}
+
+.marker-cluster-medium {
+  background-color: rgba(245, 158, 11, 0.8) !important; /* amber-500 */
+  border: 2px solid #d97706 !important; /* amber-600 */
+  border-radius: 50% !important;
+  color: #f1f5f9 !important; /* slate-100 */
+  font-weight: bold !important;
+  text-align: center !important;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.5) !important;
+}
+
+.marker-cluster-medium div {
+  background-color: rgba(217, 119, 6, 0.9) !important; /* amber-600 */
+  border-radius: 50% !important;
+  color: #f1f5f9 !important; /* slate-100 */
+  font-size: 12px !important;
+  font-weight: bold !important;
+  line-height: 40px !important;
+  width: 40px !important;
+  height: 40px !important;
+}
+
+.marker-cluster-large {
+  background-color: rgba(239, 68, 68, 0.8) !important; /* red-500 */
+  border: 2px solid #dc2626 !important; /* red-600 */
+  border-radius: 50% !important;
+  color: #f1f5f9 !important; /* slate-100 */
+  font-weight: bold !important;
+  text-align: center !important;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.5) !important;
+}
+
+.marker-cluster-large div {
+  background-color: rgba(220, 38, 38, 0.9) !important; /* red-600 */
+  border-radius: 50% !important;
+  color: #f1f5f9 !important; /* slate-100 */
+  font-size: 12px !important;
+  font-weight: bold !important;
+  line-height: 40px !important;
+  width: 40px !important;
+  height: 40px !important;
+}
+
+/* Custom div icon styling */
+.custom-div-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+.custom-hotspot-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Hotspot marker animations */
+@keyframes pulse-hotspot {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.hotspot-marker:hover {
+  transform: scale(1.1) !important;
+  transition: transform 0.2s ease !important;
+}
+
+/* Heatmap styling */
+.leaflet-heatmap-layer {
+  opacity: 0.7;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .leaflet-container-cyber {
+    min-height: 400px !important;
+  }
+  
+  .leaflet-control-zoom {
+    margin-right: 8px !important;
+    margin-top: 8px !important;
+  }
+  
+  .leaflet-control-zoom a {
+    width: 36px !important;
+    height: 36px !important;
+    line-height: 34px !important;
+    font-size: 18px !important;
+    touch-action: manipulation !important;
+  }
+  
+  .leaflet-control-attribution {
+    font-size: 8px !important;
+    padding: 2px 4px !important;
+    max-width: 150px !important;
+    display: none !important; /* Hide on mobile to save space */
+  }
+  
+  .leaflet-popup-content-wrapper {
+    max-width: calc(100vw - 40px) !important;
+    min-width: 250px !important;
+  }
+  
+  .leaflet-popup-content {
+    margin: 8px 12px !important;
+    font-size: 12px !important;
+    max-height: 300px !important;
+    overflow-y: auto !important;
+  }
+  
+  /* Smaller markers on mobile */
+  .fraud-marker {
+    width: 20px !important;
+    height: 20px !important;
+    font-size: 10px !important;
+  }
+  
+  .hotspot-marker {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 12px !important;
+  }
+  
+  /* Adjust cluster markers for mobile */
+  .marker-cluster-small div,
+  .marker-cluster-medium div,
+  .marker-cluster-large div {
+    width: 35px !important;
+    height: 35px !important;
+    line-height: 35px !important;
+    font-size: 11px !important;
+  }
+  
+  /* Better mobile map overlay */
+  .map-overlay-mobile {
+    position: absolute !important;
+    top: 8px !important;
+    left: 8px !important;
+    right: 8px !important;
+    z-index: 1000 !important;
+    background: rgba(15, 23, 42, 0.95) !important;
+    border: 1px solid rgba(6, 182, 212, 0.3) !important;
+    border-radius: 0.5rem !important;
+    padding: 8px !important;
+    backdrop-filter: blur(4px) !important;
+  }
+}
+
+/* Tablet responsive adjustments */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .leaflet-control-zoom {
+    margin-right: 12px !important;
+    margin-top: 12px !important;
+  }
+  
+  .leaflet-popup-content-wrapper {
+    max-width: 300px !important;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .leaflet-control-zoom a {
+    padding: 8px !important;
+    min-height: 40px !important;
+    min-width: 40px !important;
+  }
+  
+  .fraud-marker,
+  .hotspot-marker {
+    cursor: pointer !important;
+    touch-action: manipulation !important;
+  }
+  
+  /* Larger touch targets */
+  .leaflet-marker-icon {
+    transform-origin: center !important;
+  }
+  
+  .leaflet-popup-close-button {
+    padding: 8px 12px !important;
+    font-size: 20px !important;
+  }
+}
+
+/* Loading animation */
+.map-loading {
+  background: linear-gradient(45deg, #0f172a, #1e293b);
+  background-size: 400% 400%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Custom scrollbar for map containers */
+.leaflet-container::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.leaflet-container::-webkit-scrollbar-track {
+  background: #1e293b; /* slate-800 */
+}
+
+.leaflet-container::-webkit-scrollbar-thumb {
+  background: #06b6d4; /* cyan-500 */
+  border-radius: 3px;
+}
+
+.leaflet-container::-webkit-scrollbar-thumb:hover {
+  background: #0891b2; /* cyan-600 */
+}
+
+/* Fix for map container dimensions and prevent layout shifts */
+.map-container-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  background: #0f172a;
+}
+
+.map-container-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #0f172a;
+  z-index: 0;
+}
+
+/* Ensure proper map rendering */
+.leaflet-container img {
+  max-width: none !important;
+  max-height: none !important;
+}
+
+/* Fix for tile rendering artifacts */
+.leaflet-tile-container {
+  transform: translate3d(0, 0, 0) !important;
+}
+
+/* Improve map loading state */
+.leaflet-container.leaflet-touch .leaflet-bar {
+  border: 1px solid rgba(6, 182, 212, 0.3) !important;
+  border-radius: 6px !important;
+}
+
+/* Better visual feedback for interactive elements */
+.leaflet-interactive {
+  cursor: pointer !important;
+}
+
+.leaflet-interactive:hover {
+  filter: brightness(1.1) !important;
+}
+
+/* Smooth transitions for map elements */
+.leaflet-zoom-animated {
+  transition: transform 0.25s cubic-bezier(0, 0, 0.25, 1) !important;
+}
+
+/* Fix for map overlay positioning */
+.map-overlay {
+  position: absolute;
+  z-index: 1000;
+  pointer-events: auto;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Import legal map styles */
+@import './legal-map.css';/* Lega
+l Boundary Layer Styles */
+
+/* Base legal boundary styling */
+.legal-boundary-tooltip {
+  background-color: rgba(30, 41, 59, 0.95) !important; /* slate-800 */
+  border: 1px solid #06b6d4 !important; /* cyan-500 */
+  border-radius: 6px !important;
+  color: #f1f5f9 !important; /* slate-100 */
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.3) !important;
+  backdrop-filter: blur(4px);
+  padding: 8px 12px !important;
+  max-width: 200px !important;
+}
+
+/* Jurisdiction-specific tooltip styling */
+.legal-boundary-tooltip-state {
+  border-color: #06b6d4 !important; /* cyan-500 */
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.4) !important;
+}
+
+.legal-boundary-tooltip-district {
+  border-color: #8b5cf6 !important; /* violet-500 */
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.4) !important;
+}
+
+.legal-boundary-tooltip-court-jurisdiction {
+  border-color: #f59e0b !important; /* amber-500 */
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.4) !important;
+}
+
+/* Selection animation for legal boundaries */
+.legal-boundary-selected {
+  animation: boundary-pulse-selected 2s infinite;
+  filter: drop-shadow(0 0 8px #00ff88);
+}
+
+@keyframes boundary-pulse-selected {
+  0% {
+    stroke-width: 2;
+    stroke-opacity: 1;
+    fill-opacity: 0.3;
+  }
+  50% {
+    stroke-width: 4;
+    stroke-opacity: 0.8;
+    fill-opacity: 0.4;
+  }
+  100% {
+    stroke-width: 2;
+    stroke-opacity: 1;
+    fill-opacity: 0.3;
+  }
+}
+
+/* Hover animation for legal boundaries */
+.legal-boundary-hover {
+  animation: boundary-glow-hover 1s ease-in-out;
+  filter: drop-shadow(0 0 6px #ffaa00);
+  transition: all 0.3s ease;
+}
+
+@keyframes boundary-glow-hover {
+  0% {
+    stroke-opacity: 0.6;
+    fill-opacity: 0.1;
+  }
+  50% {
+    stroke-opacity: 0.9;
+    fill-opacity: 0.25;
+  }
+  100% {
+    stroke-opacity: 0.8;
+    fill-opacity: 0.2;
+  }
+}
+
+/* State boundary specific styles */
+.legal-boundary-state {
+  stroke: #06b6d4;
+  stroke-width: 3;
+  stroke-opacity: 0.8;
+  fill: #06b6d4;
+  fill-opacity: 0.1;
+  stroke-dasharray: none;
+}
+
+.legal-boundary-state:hover {
+  stroke: #0891b2;
+  stroke-width: 4;
+  fill-opacity: 0.2;
+  filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.6));
+}
+
+/* District boundary specific styles */
+.legal-boundary-district {
+  stroke: #8b5cf6;
+  stroke-width: 2;
+  stroke-opacity: 0.7;
+  fill: #8b5cf6;
+  fill-opacity: 0.08;
+  stroke-dasharray: 5,5;
+}
+
+.legal-boundary-district:hover {
+  stroke: #7c3aed;
+  stroke-width: 3;
+  fill-opacity: 0.15;
+  filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.6));
+}
+
+/* Court jurisdiction boundary specific styles */
+.legal-boundary-court-jurisdiction {
+  stroke: #f59e0b;
+  stroke-width: 1.5;
+  stroke-opacity: 0.6;
+  fill: #f59e0b;
+  fill-opacity: 0.05;
+  stroke-dasharray: 3,3;
+}
+
+.legal-boundary-court-jurisdiction:hover {
+  stroke: #d97706;
+  stroke-width: 2.5;
+  fill-opacity: 0.12;
+  filter: drop-shadow(0 0 5px rgba(245, 158, 11, 0.6));
+}

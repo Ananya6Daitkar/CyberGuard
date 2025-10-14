@@ -1,0 +1,35 @@
+/* Dashboard Map Container Fixes */
+.leaflet-container {
+  z-index: 1 !important;
+}
+
+.leaflet-control-container {
+  z-index: 2 !important;
+}
+
+.leaflet-control {
+  z-index: 3 !important;
+}
+
+/* Ensure map controls stay within bounds */
+.leaflet-top.leaflet-right {
+  right: 10px !important;
+  top: 10px !important;
+}
+
+.leaflet-bottom.leaflet-left {
+  left: 10px !important;
+  bottom: 10px !important;
+}
+
+/* Prevent map from overflowing its container */
+.map-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
+}
+
+.map-container .leaflet-container {
+  width: 100% !important;
+  height: 100% !important;
+}

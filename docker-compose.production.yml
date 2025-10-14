@@ -1,0 +1,301 @@
+# Production Docker Compose Configuration
+version: '3.8'
+
+services:
+  # Python ML Backend Service
+  python-backend:
+    build:
+      context: ./python-backend
+      dockerfile: Dockerfile.production
+    container_name: cyber-fraud-python-backend
+    restart: unless-stopped
+    environment:
+      # Flask Configuration
+      - FLASK_ENV=production
+      - FLASK_DEBUG=0
+      - LOG_LEVEL=WARNING
+      - PORT=5000
+      - HOST=0.0.0.0
+      
+      # File Paths
+      - DATA_PATH=/app/data
+      - MODELS_PATH=/app/models
+      
+      # CORS Configuration
+      - FRONTEND_URL=${FRONTEND_URL:-https://your-frontend-domain.com}
+      - BACKEND_URL=${BACKEND_URL:-https://api.your-domain.com}
+      - CORS_ORIGINS=${CORS_ORIGINS:-https://your-frontend-domain.com,https://api.your-domain.com}
+      
+      # Email Configuration
+      - EMAIL_HOST=${EMAIL_HOST:-smtp.gmail.com}
+      - EMAIL_PORT=${EMAIL_PORT:-587}
+      - EMAIL_USER=${EMAIL_USER}
+      - EMAIL_PASSWORD=${EMAIL_PASSWORD}
+      - EMAIL_USE_TLS=${EMAIL_USE_TLS:-true}
+      
+      # Performance Configuration
+      - STREAMING_INTERVAL=${STREAMING_INTERVAL:-60}
+      - API_RATE_LIMIT=${API_RATE_LIMIT:-1000}
+      - API_TIMEOUT=${API_TIMEOUT:-30}
+      - WORKERS=${WORKERS:-4}
+      
+      # Security Configuration
+      - SECRET_KEY=${SECRET_KEY}
+      - ALLOWED_HOSTS=${ALLOWED_HOSTS}
+      
+      # Monitoring Configuration
+      - ENABLE_METRICS=${ENABLE_METRICS:-true}
+      - METRICS_PORT=${METRICS_PORT:-9090}
+      - HEALTH_CHECK_INTERVAL=${HEALTH_CHECK_INTERVAL:-30}
+      
+      # Logging Configuration
+      - LOG_FILE=/var/log/python-backend/app.log
+      - LOG_MAX_SIZE=${LOG_MAX_SIZE:-100MB}
+      - LOG_BACKUP_COUNT=${LOG_BACKUP_COUNT:-5}
+      - SYSLOG_ENABLED=${SYSLOG_ENABLED:-false}
+      - SYSLOG_HOST=${SYSLOG_HOST}
+      - SYSLOG_PORT=${SYSLOG_PORT:-514}
+    
+    volumes:
+      # Data and model files
+      - ./data:/app/data:ro
+      - ./python-backend/models:/app/models:ro
+      
+      # Logs
+      - python-backend-logs:/var/log/python-backend
+      
+      # Configuration (optional)
+      - ./python-backend/.env.production:/app/.env:ro
+    
+    ports:
+      - "5000:5000"
+      - "9090:9090"  # Metrics port
+    
+    networks:
+      - cyber-fraud-network
+    
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: '1.0'
+        reservations:
+          memory: 1G
+          cpus: '0.5'
+    
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "100m"
+        max-file: "5"
+        labels: "service=python-backend"
+
+  # Node.js Backend Service
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cyber-fraud-backend
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - PYTHON_API_URL=http://python-backend:5000
+    
+    ports:
+      - "3001:3001"
+    
+    networks:
+      - cyber-fraud-network
+    
+    depends_on:
+      - python-backend
+    
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: '0.5'
+        reservations:
+          memory: 512M
+          cpus: '0.25'
+    
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "3"
+        labels: "service=backend"
+
+  # Frontend Service
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: cyber-fraud-frontend
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=http://backend:3001
+      - NEXT_PUBLIC_PYTHON_API_URL=http://python-backend:5000
+    
+    ports:
+      - "3000:3000"
+    
+    networks:
+      - cyber-fraud-network
+    
+    depends_on:
+      - backend
+      - python-backend
+    
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: '0.5'
+        reservations:
+          memory: 512M
+          cpus: '0.25'
+    
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "3"
+        labels: "service=frontend"
+
+  # Nginx Reverse Proxy (Optional)
+  nginx:
+    image: nginx:alpine
+    container_name: cyber-fraud-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+      - nginx-logs:/var/log/nginx
+    
+    networks:
+      - cyber-fraud-network
+    
+    depends_on:
+      - frontend
+      - backend
+      - python-backend
+    
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "3"
+        labels: "service=nginx"
+
+  # Log aggregation (Optional)
+  fluentd:
+    image: fluent/fluentd:v1.16-debian-1
+    container_name: cyber-fraud-logs
+    restart: unless-stopped
+    volumes:
+      - ./fluentd/fluent.conf:/fluentd/etc/fluent.conf:ro
+      - python-backend-logs:/var/log/python-backend:ro
+      - nginx-logs:/var/log/nginx:ro
+    
+    networks:
+      - cyber-fraud-network
+    
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "3"
+
+  # Monitoring (Optional)
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: cyber-fraud-prometheus
+    restart: unless-stopped
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--storage.tsdb.retention.time=200h'
+      - '--web.enable-lifecycle'
+    
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    
+    ports:
+      - "9091:9090"
+    
+    networks:
+      - cyber-fraud-network
+    
+    depends_on:
+      - python-backend
+
+  # Grafana Dashboard (Optional)
+  grafana:
+    image: grafana/grafana:latest
+    container_name: cyber-fraud-grafana
+    restart: unless-stopped
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-admin}
+      - GF_USERS_ALLOW_SIGN_UP=false
+    
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./grafana/datasources:/etc/grafana/provisioning/datasources:ro
+    
+    ports:
+      - "3001:3000"
+    
+    networks:
+      - cyber-fraud-network
+    
+    depends_on:
+      - prometheus
+
+# Networks
+networks:
+  cyber-fraud-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+
+# Volumes
+volumes:
+  python-backend-logs:
+    driver: local
+  nginx-logs:
+    driver: local
+  prometheus-data:
+    driver: local
+  grafana-data:
+    driver: local

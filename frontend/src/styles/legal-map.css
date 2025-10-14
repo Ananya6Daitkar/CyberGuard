@@ -1,0 +1,683 @@
+/* Legal Map Styling - Professional Legal Theme */
+
+/* Professional Legal Color Palette */
+:root {
+  /* Primary Legal Colors */
+  --legal-primary: #1e40af; /* Deep blue for courts */
+  --legal-secondary: #059669; /* Green for legal aid */
+  --legal-accent: #7c3aed; /* Purple for lawyer offices */
+  --legal-warning: #dc2626; /* Red for police stations */
+  
+  /* Service Level Colors */
+  --service-basic: #6b7280; /* Gray */
+  --service-intermediate: #f59e0b; /* Amber */
+  --service-comprehensive: #10b981; /* Emerald */
+  --service-specialized: #8b5cf6; /* Violet */
+  
+  /* Jurisdiction Colors */
+  --jurisdiction-state: #1e40af; /* Deep blue */
+  --jurisdiction-district: #7c3aed; /* Purple */
+  --jurisdiction-court: #059669; /* Green */
+  --jurisdiction-police: #dc2626; /* Red */
+  
+  /* Background and UI */
+  --legal-bg-primary: #f8fafc; /* Light gray */
+  --legal-bg-secondary: #e2e8f0; /* Slightly darker gray */
+  --legal-text-primary: #1e293b; /* Dark slate */
+  --legal-text-secondary: #64748b; /* Medium slate */
+  --legal-border: #cbd5e1; /* Light border */
+  
+  /* Professional gradients */
+  --legal-gradient-primary: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+  --legal-gradient-secondary: linear-gradient(135deg, #059669 0%, #10b981 100%);
+}
+
+/* Legal Map Container */
+.legal-map-container {
+  background: var(--legal-bg-primary) !important;
+  border: 2px solid var(--legal-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+  overflow: hidden !important;
+}
+
+/* Legal Tile Layer Styling */
+.legal-map-container .leaflet-tile-pane {
+  filter: brightness(0.95) contrast(1.05) saturate(0.9) !important;
+}
+
+/* Legal Service Markers */
+.legal-service-marker {
+  border-radius: 50% !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05) !important;
+  transition: all 0.3s ease !important;
+  cursor: pointer !important;
+}
+
+.legal-service-marker:hover {
+  transform: scale(1.1) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), 0 0 0 2px rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Court Markers */
+.legal-service-marker.court {
+  background-color: var(--legal-primary) !important;
+  border-color: #1e3a8a !important;
+}
+
+.legal-service-marker.court::after {
+  content: '⚖️';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 12px;
+  filter: brightness(0) invert(1);
+}
+
+/* Legal Aid Markers */
+.legal-service-marker.legal-aid {
+  background-color: var(--legal-secondary) !important;
+  border-color: #047857 !important;
+}
+
+.legal-service-marker.legal-aid::after {
+  content: '🤝';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 12px;
+}
+
+/* Police Station Markers */
+.legal-service-marker.police-station {
+  background-color: var(--legal-warning) !important;
+  border-color: #b91c1c !important;
+}
+
+.legal-service-marker.police-station::after {
+  content: '🚔';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 12px;
+}
+
+/* Lawyer Office Markers */
+.legal-service-marker.lawyer-office {
+  background-color: var(--legal-accent) !important;
+  border-color: #6d28d9 !important;
+}
+
+.legal-service-marker.lawyer-office::after {
+  content: '👨‍💼';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 12px;
+}
+
+/* Service Level Indicators */
+.service-level-indicator {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.service-level-indicator.basic {
+  background-color: var(--service-basic);
+}
+
+.service-level-indicator.intermediate {
+  background-color: var(--service-intermediate);
+}
+
+.service-level-indicator.comprehensive {
+  background-color: var(--service-comprehensive);
+}
+
+.service-level-indicator.specialized {
+  background-color: var(--service-specialized);
+}
+
+/* Legal Boundary Styles */
+.legal-boundary-layer {
+  pointer-events: auto;
+}
+
+/* State Boundaries */
+.legal-boundary-state {
+  stroke: var(--jurisdiction-state) !important;
+  stroke-width: 3 !important;
+  stroke-opacity: 0.8 !important;
+  fill: var(--jurisdiction-state) !important;
+  fill-opacity: 0.1 !important;
+  stroke-dasharray: none !important;
+  transition: all 0.3s ease !important;
+}
+
+.legal-boundary-state:hover {
+  stroke: #1e3a8a !important;
+  stroke-width: 4 !important;
+  fill-opacity: 0.2 !important;
+  filter: drop-shadow(0 0 8px rgba(30, 64, 175, 0.4)) !important;
+}
+
+.legal-boundary-state.selected {
+  stroke: #1e3a8a !important;
+  stroke-width: 4 !important;
+  fill-opacity: 0.25 !important;
+  filter: drop-shadow(0 0 12px rgba(30, 64, 175, 0.6)) !important;
+  animation: legal-boundary-pulse 2s infinite;
+}
+
+/* District Boundaries */
+.legal-boundary-district {
+  stroke: var(--jurisdiction-district) !important;
+  stroke-width: 2 !important;
+  stroke-opacity: 0.7 !important;
+  fill: var(--jurisdiction-district) !important;
+  fill-opacity: 0.08 !important;
+  stroke-dasharray: 5,5 !important;
+  transition: all 0.3s ease !important;
+}
+
+.legal-boundary-district:hover {
+  stroke: #6d28d9 !important;
+  stroke-width: 3 !important;
+  fill-opacity: 0.15 !important;
+  filter: drop-shadow(0 0 6px rgba(124, 58, 237, 0.4)) !important;
+}
+
+.legal-boundary-district.selected {
+  stroke: #6d28d9 !important;
+  stroke-width: 3 !important;
+  fill-opacity: 0.2 !important;
+  filter: drop-shadow(0 0 10px rgba(124, 58, 237, 0.6)) !important;
+  animation: legal-boundary-pulse 2s infinite;
+}
+
+/* Court Jurisdiction Boundaries */
+.legal-boundary-court-jurisdiction {
+  stroke: var(--jurisdiction-court) !important;
+  stroke-width: 1.5 !important;
+  stroke-opacity: 0.6 !important;
+  fill: var(--jurisdiction-court) !important;
+  fill-opacity: 0.05 !important;
+  stroke-dasharray: 3,3 !important;
+  transition: all 0.3s ease !important;
+}
+
+.legal-boundary-court-jurisdiction:hover {
+  stroke: #047857 !important;
+  stroke-width: 2.5 !important;
+  fill-opacity: 0.12 !important;
+  filter: drop-shadow(0 0 5px rgba(5, 150, 105, 0.4)) !important;
+}
+
+.legal-boundary-court-jurisdiction.selected {
+  stroke: #047857 !important;
+  stroke-width: 2.5 !important;
+  fill-opacity: 0.15 !important;
+  filter: drop-shadow(0 0 8px rgba(5, 150, 105, 0.6)) !important;
+  animation: legal-boundary-pulse 2s infinite;
+}
+
+/* High Court Jurisdiction Boundaries */
+.legal-boundary-high-court {
+  stroke: #dc2626 !important;
+  stroke-width: 2.5 !important;
+  stroke-opacity: 0.8 !important;
+  fill: #dc2626 !important;
+  fill-opacity: 0.08 !important;
+  stroke-dasharray: 8,4 !important;
+  transition: all 0.3s ease !important;
+}
+
+.legal-boundary-high-court:hover,
+.legal-boundary-high-court.hover {
+  stroke: #b91c1c !important;
+  stroke-width: 3.5 !important;
+  fill-opacity: 0.15 !important;
+  filter: drop-shadow(0 0 8px rgba(220, 38, 38, 0.4)) !important;
+}
+
+.legal-boundary-high-court.selected {
+  stroke: #b91c1c !important;
+  stroke-width: 3.5 !important;
+  fill-opacity: 0.2 !important;
+  filter: drop-shadow(0 0 12px rgba(220, 38, 38, 0.6)) !important;
+  animation: legal-boundary-pulse 2s infinite;
+}
+
+/* High Court specific tooltip styling */
+.legal-boundary-tooltip-high-court {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 15px rgba(220, 38, 38, 0.4) !important;
+}
+
+.legal-boundary-tooltip-high-court .service-type-badge.high-court {
+  background-color: rgba(220, 38, 38, 0.1);
+  color: #dc2626;
+}
+
+/* Boundary Pulse Animation */
+@keyframes legal-boundary-pulse {
+  0% {
+    stroke-opacity: 0.8;
+    fill-opacity: 0.1;
+  }
+  50% {
+    stroke-opacity: 1;
+    fill-opacity: 0.25;
+  }
+  100% {
+    stroke-opacity: 0.8;
+    fill-opacity: 0.1;
+  }
+}
+
+/* Legal Tooltips */
+.legal-tooltip {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%) !important;
+  border: 2px solid var(--legal-primary) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+  color: var(--legal-text-primary) !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  padding: 12px 16px !important;
+  max-width: 280px !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+.legal-tooltip::before {
+  border-top-color: var(--legal-primary) !important;
+}
+
+.legal-tooltip .tooltip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--legal-border);
+}
+
+.legal-tooltip .tooltip-title {
+  font-weight: 600;
+  color: var(--legal-text-primary);
+  font-size: 14px;
+}
+
+.legal-tooltip .service-type-badge {
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.legal-tooltip .service-type-badge.court {
+  background-color: rgba(30, 64, 175, 0.1);
+  color: var(--legal-primary);
+}
+
+.legal-tooltip .service-type-badge.legal-aid {
+  background-color: rgba(5, 150, 105, 0.1);
+  color: var(--legal-secondary);
+}
+
+.legal-tooltip .service-type-badge.police-station {
+  background-color: rgba(220, 38, 38, 0.1);
+  color: var(--legal-warning);
+}
+
+.legal-tooltip .service-type-badge.lawyer-office {
+  background-color: rgba(124, 58, 237, 0.1);
+  color: var(--legal-accent);
+}
+
+.legal-tooltip .tooltip-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.legal-tooltip .tooltip-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.legal-tooltip .tooltip-label {
+  color: var(--legal-text-secondary);
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.legal-tooltip .tooltip-value {
+  color: var(--legal-text-primary);
+  font-weight: 600;
+}
+
+/* Legal Popups */
+.legal-popup .leaflet-popup-content-wrapper {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%) !important;
+  border: 2px solid var(--legal-primary) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15) !important;
+  color: var(--legal-text-primary) !important;
+  min-width: 320px !important;
+  max-width: 400px !important;
+}
+
+.legal-popup .leaflet-popup-content {
+  margin: 16px 20px !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+.legal-popup .popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--legal-border);
+}
+
+.legal-popup .popup-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--legal-text-primary);
+}
+
+.legal-popup .service-level-badge {
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.legal-popup .service-level-badge.basic {
+  background-color: rgba(107, 114, 128, 0.1);
+  color: var(--service-basic);
+}
+
+.legal-popup .service-level-badge.intermediate {
+  background-color: rgba(245, 158, 11, 0.1);
+  color: var(--service-intermediate);
+}
+
+.legal-popup .service-level-badge.comprehensive {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--service-comprehensive);
+}
+
+.legal-popup .service-level-badge.specialized {
+  background-color: rgba(139, 92, 246, 0.1);
+  color: var(--service-specialized);
+}
+
+.legal-popup .popup-content {
+  display: grid;
+  gap: 12px;
+}
+
+.legal-popup .info-section {
+  background: rgba(248, 250, 252, 0.5);
+  border-radius: 8px;
+  padding: 12px;
+  border-left: 4px solid var(--legal-primary);
+}
+
+.legal-popup .info-section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--legal-text-primary);
+  margin-bottom: 8px;
+}
+
+.legal-popup .info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.legal-popup .info-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.legal-popup .info-label {
+  color: var(--legal-text-secondary);
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.legal-popup .info-value {
+  color: var(--legal-text-primary);
+  font-weight: 600;
+}
+
+/* Legal Control Panel */
+.legal-control-panel {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%) !important;
+  border: 2px solid var(--legal-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+  backdrop-filter: blur(8px) !important;
+  padding: 16px !important;
+  min-width: 280px !important;
+}
+
+.legal-control-panel .panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: between;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--legal-border);
+}
+
+.legal-control-panel .panel-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--legal-text-primary);
+}
+
+.legal-control-panel .control-group {
+  margin-bottom: 16px;
+}
+
+.legal-control-panel .control-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--legal-text-primary);
+  margin-bottom: 6px;
+}
+
+.legal-control-panel .control-checkbox {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 6px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.legal-control-panel .control-checkbox:hover {
+  background-color: rgba(30, 64, 175, 0.05);
+}
+
+.legal-control-panel .control-checkbox input[type="checkbox"] {
+  margin-right: 8px;
+  accent-color: var(--legal-primary);
+}
+
+.legal-control-panel .control-checkbox label {
+  font-size: 12px;
+  color: var(--legal-text-secondary);
+  cursor: pointer;
+}
+
+/* Legal Cluster Markers */
+.legal-cluster-marker {
+  background: var(--legal-gradient-primary) !important;
+  border: 3px solid #ffffff !important;
+  border-radius: 50% !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3) !important;
+  transition: all 0.3s ease !important;
+}
+
+.legal-cluster-marker:hover {
+  transform: scale(1.1) !important;
+  box-shadow: 0 6px 16px rgba(30, 64, 175, 0.4) !important;
+}
+
+.legal-cluster-marker.small {
+  width: 40px !important;
+  height: 40px !important;
+  line-height: 34px !important;
+  font-size: 12px !important;
+}
+
+.legal-cluster-marker.medium {
+  width: 50px !important;
+  height: 50px !important;
+  line-height: 44px !important;
+  font-size: 14px !important;
+  background: var(--legal-gradient-secondary) !important;
+}
+
+.legal-cluster-marker.large {
+  width: 60px !important;
+  height: 60px !important;
+  line-height: 54px !important;
+  font-size: 16px !important;
+  background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%) !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .legal-service-marker {
+    transform: scale(0.8) !important;
+  }
+  
+  .legal-service-marker:hover {
+    transform: scale(0.9) !important;
+  }
+  
+  .legal-tooltip {
+    max-width: 240px !important;
+    font-size: 12px !important;
+    padding: 10px 12px !important;
+  }
+  
+  .legal-popup .leaflet-popup-content-wrapper {
+    min-width: 280px !important;
+    max-width: 320px !important;
+  }
+  
+  .legal-control-panel {
+    min-width: 240px !important;
+    padding: 12px !important;
+  }
+  
+  .legal-cluster-marker.small {
+    width: 35px !important;
+    height: 35px !important;
+    line-height: 29px !important;
+    font-size: 11px !important;
+  }
+  
+  .legal-cluster-marker.medium {
+    width: 42px !important;
+    height: 42px !important;
+    line-height: 36px !important;
+    font-size: 12px !important;
+  }
+  
+  .legal-cluster-marker.large {
+    width: 50px !important;
+    height: 50px !important;
+    line-height: 44px !important;
+    font-size: 14px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .legal-service-marker {
+    transform: scale(0.7) !important;
+  }
+  
+  .legal-service-marker:hover {
+    transform: scale(0.8) !important;
+  }
+  
+  .legal-boundary-state {
+    stroke-width: 2 !important;
+  }
+  
+  .legal-boundary-district {
+    stroke-width: 1.5 !important;
+  }
+  
+  .legal-boundary-court-jurisdiction {
+    stroke-width: 1 !important;
+  }
+}
+
+/* Accessibility Improvements */
+@media (prefers-reduced-motion: reduce) {
+  .legal-service-marker,
+  .legal-boundary-state,
+  .legal-boundary-district,
+  .legal-boundary-court-jurisdiction,
+  .legal-cluster-marker {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  :root {
+    --legal-primary: #000080;
+    --legal-secondary: #006400;
+    --legal-accent: #4b0082;
+    --legal-warning: #8b0000;
+    --legal-text-primary: #000000;
+    --legal-text-secondary: #333333;
+    --legal-border: #000000;
+  }
+  
+  .legal-service-marker {
+    border-width: 3px !important;
+  }
+  
+  .legal-boundary-state,
+  .legal-boundary-district,
+  .legal-boundary-court-jurisdiction {
+    stroke-width: 3px !important;
+    stroke-opacity: 1 !important;
+  }
+}

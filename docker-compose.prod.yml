@@ -1,0 +1,111 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: gamifyx-postgres-prod
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data_prod:/var/lib/postgresql/data
+    networks:
+      - gamifyx-network-prod
+    restart: unless-stopped
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: gamifyx-redis-prod
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data_prod:/data
+    networks:
+      - gamifyx-network-prod
+    restart: unless-stopped
+
+  # Backend API (Production)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: gamifyx-backend-prod
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      - REDIS_URL=redis://redis:6379
+      - JWT_SECRET=${JWT_SECRET}
+      - FRONTEND_URL=${FRONTEND_URL}
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - gamifyx-network-prod
+    restart: unless-stopped
+
+  # Python ML Backend (Production)
+  python-backend:
+    build:
+      context: ./python-backend
+      dockerfile: Dockerfile
+    container_name: gamifyx-python-backend-prod
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - FLASK_DEBUG=0
+      - CORS_ORIGINS=${FRONTEND_URL},${BACKEND_URL}
+      - DATA_PATH=/app/data
+      - MODELS_PATH=/app/models
+      - FRONTEND_URL=${FRONTEND_URL}
+      - BACKEND_URL=${BACKEND_URL}
+      - EMAIL_HOST=${EMAIL_HOST}
+      - EMAIL_PORT=${EMAIL_PORT}
+      - EMAIL_USER=${EMAIL_USER}
+      - EMAIL_PASSWORD=${EMAIL_PASSWORD}
+      - EMAIL_USE_TLS=${EMAIL_USE_TLS}
+      - LOG_LEVEL=${LOG_LEVEL:-WARNING}
+      - STREAMING_INTERVAL=${STREAMING_INTERVAL:-60}
+      - API_RATE_LIMIT=${API_RATE_LIMIT:-1000}
+      - API_TIMEOUT=${API_TIMEOUT:-30}
+      - SECRET_KEY=${SECRET_KEY}
+    volumes:
+      - ./data:/app/data:ro
+      - ./python-backend/models:/app/models:ro
+    networks:
+      - gamifyx-network-prod
+    restart: unless-stopped
+
+  # Frontend (Production)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: gamifyx-frontend-prod
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=${BACKEND_URL}
+      - NEXT_PUBLIC_SOCKET_URL=${BACKEND_URL}
+      - NEXT_PUBLIC_PYTHON_API_URL=${PYTHON_API_URL}
+    depends_on:
+      - backend
+      - python-backend
+    networks:
+      - gamifyx-network-prod
+    restart: unless-stopped
+
+volumes:
+  postgres_data_prod:
+  redis_data_prod:
+
+networks:
+  gamifyx-network-prod:
+    driver: bridge

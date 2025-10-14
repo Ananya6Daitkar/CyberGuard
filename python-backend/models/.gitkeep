@@ -1,0 +1,6 @@
+# This file ensures the models directory is tracked by git
+# ML model artifacts will be placed in this directory:
+# - withdrawal_predictor_xgb.joblib
+# - hotspot_clusterer.joblib
+# - model_feature_columns.joblib
+# - label_encoder.joblib
