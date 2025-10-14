@@ -16,6 +16,12 @@ export default function AnalyticsPage() {
   const intermediateServices = mockHotspots.filter(h => h.riskLevel === 'MEDIUM');
   const basicServices = mockHotspots.filter(h => h.riskLevel === 'LOW');
 
+  // Backward-compatible aliases used in UI below
+  const criticalHotspots = specializedServices;
+  const highRiskHotspots = comprehensiveServices;
+  const mediumRiskHotspots = intermediateServices;
+  const lowRiskHotspots = basicServices;
+
   // Legal service type analytics (transformed from fraud types)
   const courtServices = mockHotspots.filter(h => h.dominantFraudType === 'UPI');
   const policeStations = mockHotspots.filter(h => h.dominantFraudType === 'ATM');

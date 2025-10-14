@@ -20,8 +20,8 @@ import {
   Zap
 } from 'lucide-react';
 
-// Dynamically import the map to avoid SSR issues
-const FraudMap = dynamic(() => import('@/components/FraudMap'), { 
+// Dynamically import a clean, compliant India legal map to avoid SSR issues
+const SimpleLegalMap = dynamic(() => import('@/components/SimpleLegalMap'), { 
   ssr: false,
   loading: () => (
     <div className="w-full h-96 flex items-center justify-center bg-slate-800 rounded-lg">
@@ -210,7 +210,7 @@ export default function DashboardPage() {
             transition={{ duration: 0.5, delay: 0.4 }}
           >
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold text-cyan-400">Legal Jurisdiction Map</h3>
+              <h3 className="text-lg font-semibold text-cyan-400">India Legal Map</h3>
               <div className="flex items-center space-x-3">
                 <div className="flex items-center space-x-2">
                   <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
@@ -225,20 +225,10 @@ export default function DashboardPage() {
               </div>
             </div>
             <div className="map-container relative overflow-hidden rounded-lg" style={{ height: '400px' }}>
-              <FraudMap 
-                showHeatmap={true}
-                showMarkers={true}
-                showHotspots={true}
-                showPythonHotspots={true}
-                showScatteredHotspots={true}
-                showBanks={false}
-                showPoliceStations={false}
-                showATMs={false}
-                showLayerControls={true}
-                layerControlDefaultCollapsed={true}
-                enableLocationControl={false}
-                showTileProviderControl={false}
-                enableTileFallback={true}
+              <SimpleLegalMap 
+                className="w-full h-full"
+                showStateLabels={true}
+                showDistrictBoundaries={false}
               />
             </div>
           </motion.div>
