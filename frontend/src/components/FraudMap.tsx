@@ -583,14 +583,17 @@ const MapControls: React.FC = () => {
   return null;
 };
 
-// GeoJSON styling for India boundaries
+// Enhanced GeoJSON styling for India boundaries
 const geoJSONStyle = {
-  fillColor: 'rgba(6, 182, 212, 0.1)', // cyan with low opacity
-  weight: 2,
+  fillColor: 'rgba(6, 182, 212, 0.15)', // cyan with better visibility
+  weight: 3,
   opacity: 1,
   color: '#06b6d4', // cyan-500
   dashArray: '',
-  fillOpacity: 0.1
+  fillOpacity: 0.15,
+  strokeWidth: 3,
+  strokeColor: '#0891b2', // cyan-600
+  strokeOpacity: 0.8
 };
 
 // Enhanced GeoJSON style with hover effects
@@ -969,10 +972,12 @@ const LegalJurisdictionMapComponent: React.FC<LegalJurisdictionMapProps> = ({
         style={{ 
           height: '100%', 
           width: '100%',
-          borderRadius: '0.5rem',
-          border: '1px solid rgba(6, 182, 212, 0.3)',
+          borderRadius: '0.75rem',
+          border: '2px solid rgba(6, 182, 212, 0.3)',
           position: 'relative',
-          zIndex: 1
+          zIndex: 1,
+          background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
+          boxShadow: '0 0 30px rgba(6, 182, 212, 0.2)'
         }}
         zoomControl={true}
         scrollWheelZoom={true}
@@ -1137,8 +1142,8 @@ const LegalJurisdictionMapComponent: React.FC<LegalJurisdictionMapProps> = ({
         />
       )}
 
-      {/* Map overlay with cybersecurity styling - Responsive */}
-      <div className="absolute bottom-4 left-4 bg-slate-800/95 border border-cyan-500/30 rounded-xl p-3 backdrop-blur-md max-w-[320px] z-[999] shadow-xl shadow-cyan-500/25 animate-in slide-in-from-bottom-2 duration-500">
+      {/* Enhanced India Map overlay - Responsive */}
+      <div className="absolute bottom-4 left-4 map-overlay-india p-4 max-w-[320px] z-[999] animate-in slide-in-from-bottom-2 duration-500">
         <div className="flex items-center justify-between mb-2">
           <h3 className="text-cyan-400 font-semibold text-sm">🇮🇳 Legal India Map</h3>
           <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
@@ -1208,8 +1213,8 @@ const LegalJurisdictionMapComponent: React.FC<LegalJurisdictionMapProps> = ({
         />
       )}
       
-      {/* Map legend - Responsive */}
-      <div className="absolute bottom-2 sm:bottom-4 right-2 sm:right-4 bg-slate-800/90 border border-cyan-500/30 rounded-lg p-2 sm:p-3 backdrop-blur-sm max-w-[200px] sm:max-w-xs">
+      {/* Enhanced India Map legend - Responsive */}
+      <div className="absolute bottom-2 sm:bottom-4 right-2 sm:right-4 india-map-legend p-3 sm:p-4 max-w-[200px] sm:max-w-xs">
         <h4 className="text-cyan-400 font-semibold text-xs mb-2">Legend</h4>
         <div className="space-y-1 sm:space-y-2">
           <div className="flex items-center space-x-2">
