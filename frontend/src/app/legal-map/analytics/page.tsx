@@ -11,10 +11,15 @@ export default function AnalyticsPage() {
   const [timeRange, setTimeRange] = useState('30d');
 
   // Legal service level analytics (transformed from risk levels)
-  const specializedServices = mockHotspots.filter(h => h.riskLevel === 'CRITICAL');
-  const comprehensiveServices = mockHotspots.filter(h => h.riskLevel === 'HIGH');
-  const intermediateServices = mockHotspots.filter(h => h.riskLevel === 'MEDIUM');
-  const basicServices = mockHotspots.filter(h => h.riskLevel === 'LOW');
+  const criticalHotspots = mockHotspots.filter(h => h.riskLevel === 'CRITICAL');
+  const highRiskHotspots = mockHotspots.filter(h => h.riskLevel === 'HIGH');
+  const mediumRiskHotspots = mockHotspots.filter(h => h.riskLevel === 'MEDIUM');
+  const lowRiskHotspots = mockHotspots.filter(h => h.riskLevel === 'LOW');
+  
+  const specializedServices = criticalHotspots;
+  const comprehensiveServices = highRiskHotspots;
+  const intermediateServices = mediumRiskHotspots;
+  const basicServices = lowRiskHotspots;
 
   // Legal service type analytics (transformed from fraud types)
   const courtServices = mockHotspots.filter(h => h.dominantFraudType === 'UPI');
